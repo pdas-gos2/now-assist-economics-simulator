@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Now Assist Economics Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <h1>ServiceNow Now Assist Economics Simulator</h1>
+                <p class="tagline">Analyze the economic impact of Now Assist capabilities</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn btn-secondary" id="export-json-btn">📥 Export JSON</button>
+                <button class="btn btn-secondary" id="import-json-btn">📤 Import JSON</button>
+                <button class="btn btn-secondary" id="export-csv-btn">📊 Export CSV</button>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="app-nav">
+            <button class="nav-btn active" data-section="overview">Overview</button>
+            <button class="nav-btn" data-section="skill-portfolio">Skill Portfolio</button>
+            <button class="nav-btn" data-section="consumption">Assist Consumption</button>
+            <button class="nav-btn" data-section="value">Value Measurement</button>
+            <button class="nav-btn" data-section="financial">Financial Analysis</button>
+            <button class="nav-btn" data-section="comparison">Scenario Comparison</button>
+        </nav>
+
+        <!-- Scenario Selector -->
+        <div class="scenario-selector">
+            <label>Scenarios:</label>
+            <div id="scenario-list" class="scenario-buttons">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <main class="app-content">
+            <!-- SECTION: Overview -->
+            <section data-section-content="overview" class="section active">
+                <div class="section-header">
+                    <h2>Overview</h2>
+                    <p class="section-description">Executive summary of your Now Assist economics analysis</p>
+                </div>
+
+                <div class="overview-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Available Assists</div>
+                        <div class="metric-value" id="overview-assists-available">80,000</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Projected Consumption</div>
+                        <div class="metric-value" id="overview-assists-consumed">0</div>
+                        <div class="metric-unit">assists</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Remaining Entitlement</div>
+                        <div class="metric-value" id="overview-assists-remaining">80,000</div>
+                        <div class="metric-unit">assists</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Utilization</div>
+                        <div class="metric-value" id="overview-utilization">0%</div>
+                    </div>
+
+                    <div class="metric-card warning-card" id="over-allocation-warning" style="display: none;">
+                        <div class="metric-label">⚠️ Over-allocation</div>
+                        <div class="metric-value" id="over-allocation-amount">0</div>
+                        <div class="metric-unit">assists over entitlement</div>
+                    </div>
+                </div>
+
+                <div class="overview-section-divider">
+                    <h3>Planning Assumptions</h3>
+                </div>
+
+                <div id="assumptions-container">
+                    <!-- Dynamically populated by JavaScript -->
+                </div>
+
+                <div class="overview-section-divider">
+                    <h3>Value Summary</h3>
+                </div>
+
+                <div class="overview-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Potential Capacity Released</div>
+                        <div class="metric-value" id="overview-potential-hours">0</div>
+                        <div class="metric-unit">hours</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Estimated Realized Capacity</div>
+                        <div class="metric-value" id="overview-realized-hours">0</div>
+                        <div class="metric-unit">hours</div>
+                    </div>
+
+                    <div class="metric-card">
+                        <div class="metric-label">Estimated Realized Value</div>
+                        <div class="metric-value" id="overview-realized-value">$0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Skill Portfolio -->
+            <section data-section-content="skill-portfolio" class="section">
+                <div class="section-header">
+                    <h2>Skill Portfolio</h2>
+                    <p class="section-description">Manage and configure Now Assist skills</p>
+                </div>
+
+                <div class="skills-toolbar">
+                    <button class="btn btn-primary" id="add-skill-btn">+ Add Skill</button>
+                </div>
+
+                <div id="skill-portfolio-items" class="skills-list">
+                    <!-- Skills dynamically populated -->
+                </div>
+            </section>
+
+            <!-- SECTION: Assist Consumption -->
+            <section data-section-content="consumption" class="section">
+                <div class="section-header">
+                    <h2>Assist Consumption</h2>
+                    <p class="section-description">Analysis of assist consumption by skill</p>
+                </div>
+
+                <div class="consumption-chart">
+                    <div class="consumption-header">
+                        <div class="consumption-col">Skill Name</div>
+                        <div class="consumption-col">Assists Consumed</div>
+                    </div>
+                    <div id="consumption-details" class="consumption-details">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Value Measurement -->
+            <section data-section-content="value" class="section">
+                <div class="section-header">
+                    <h2>Value Measurement</h2>
+                    <p class="section-description">Potential vs. Estimated Realized Value Analysis</p>
+                </div>
+
+                <div class="value-chart">
+                    <div class="value-header">
+                        <div class="value-col">Skill Name</div>
+                        <div class="value-col">Potential Value</div>
+                        <div class="value-col">Estimated Realized Value</div>
+                    </div>
+                    <div id="value-details" class="value-details">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Financial Analysis -->
+            <section data-section-content="financial" class="section">
+                <div class="section-header">
+                    <h2>Financial Analysis</h2>
+                    <p class="section-description">Cost and return analysis</p>
+                </div>
+
+                <div class="financial-inputs">
+                    <h3>Cost Inputs</h3>
+                    <div id="cost-inputs">
+                        <!-- Dynamically populated -->
+                    </div>
+                </div>
+
+                <div class="financial-summary" id="financial-summary">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+
+            <!-- SECTION: Scenario Comparison -->
+            <section data-section-content="comparison" class="section">
+                <div class="section-header">
+                    <h2>Scenario Comparison</h2>
+                    <p class="section-description">Compare scenarios side-by-side</p>
+                </div>
+
+                <div id="comparison-container">
+                    <!-- Dynamically populated -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Now Assist Economics Simulator | © 2026 ServiceNow | Standalone Browser Application | Never saved</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
